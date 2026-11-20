@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Studio</title>
+    <style>
+        :root {
+            --navy: #0b1f3a;
+            --sky: #38bdf8;
+            --ink: var(--navy);
+            --muted: var(--navy);
+            --primary: var(--sky);
+            --primary-dark: var(--navy);
+            --surface: var(--sky);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 32px 20px;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: var(--ink);
+            background: var(--navy);
+        }
+
+        .app {
+            width: min(680px, 100%);
+            overflow: hidden;
+            border: 2px solid var(--navy);
+            border-radius: 24px;
+            background: var(--surface);
+            box-shadow: 0 24px 60px var(--navy);
+            backdrop-filter: blur(12px);
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 26px;
+            border-bottom: 2px solid var(--navy);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            color: var(--sky);
+            background: var(--navy);
+            box-shadow: 0 8px 18px var(--navy);
+            font-size: 20px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--navy);
+            box-shadow: 0 0 0 4px var(--sky);
+        }
+
+        .composer {
+            display: flex;
+            gap: 12px;
+            padding: 20px 26px 10px;
+        }
+
+        #input {
+            min-width: 0;
+            flex: 1;
+            height: 52px;
+            border: 2px solid var(--navy);
+            border-radius: 14px;
+            outline: none;
+            padding: 0 16px;
+            font: inherit;
+            color: var(--ink);
+            background: var(--sky);
+            transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+        }
+
+        #input::placeholder {
+            color: var(--navy);
+        }
+
+        #input:focus {
+            border-color: var(--navy);
+            background: var(--sky);
+            box-shadow: 0 0 0 4px var(--sky);
+        }
+
+        .send-button {
+            height: 52px;
+            border: 0;
+            border-radius: 14px;
+            padding: 0 20px;
+            cursor: pointer;
+            color: var(--navy);
+            background: var(--primary);
+            box-shadow: 0 10px 22px var(--navy);
+            font: 700 14px inherit;
+            transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+        }
+
+        .send-button:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 12px 26px var(--navy);
+            transform: translateY(-1px);
+        }
+
+        .send-button:active {
+            transform: translateY(0);
+        }
+
+        #display {
+            min-height: 280px;
+            max-height: 440px;
+            overflow-y: auto;
+            padding: 12px 26px 26px;
+        }
+
+        #display:empty::before {
+            content: "Your messages will appear here";
+            display: block;
+            padding: 90px 20px;
+            text-align: center;
+            color: var(--navy);
+            font-size: 14px;
+        }
+
+        #display p {
+            max-width: 78%;
+            margin: 10px 0 10px auto !important;
+            border-radius: 18px 18px 4px 18px;
+            padding: 14px 16px !important;
+            color: var(--sky) !important;
+            background: var(--navy) !important;
+            box-shadow: 0 8px 20px var(--navy);
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 16px;
+                place-items: start center;
+            }
+
+            .app {
+                border-radius: 20px;
+            }
+
+            .app-header,
+            .composer {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            #display {
+                min-height: 260px;
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .status {
+                display: none;
+            }
+
+            .composer {
+                gap: 8px;
+            }
+
+            .send-button {
+                width: 52px;
+                padding: 0;
+                font-size: 0;
+            }
+
+            .send-button::before {
+                content: "→";
+                font-size: 21px;
+            }
+
+            #display p {
+                max-width: 88%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="app">
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">✦</div>
+                <h1>Message Studio</h1>
+            </div>
+            <div class="status"><span class="status-dot"></span> Ready</div>
+        </header>
+
+        <div class="composer">
+            <input type="text" placeholder="Enter your message" id="input" aria-label="Message">
+            <button class="send-button" onclick="show()" type="button">Send</button>
+        </div>
+        <div id="display" aria-live="polite"></div>
+    </main>
+    <script>
+        function show(){
+            let userinput = document.getElementById('input').value
+
+            let displayArea =document.getElementById('display')
+            displayArea.innerHTML +=  `<p style= "background-color:#0b1f3a; padding: 20px; margin:20px 400px; color:#38bdf8;"> ${userinput}`
+                document.getElementById('input').value =''
+        }
+    </script>
+</body>
+</html>
